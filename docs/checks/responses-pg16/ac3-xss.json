@@ -4,7 +4,7 @@
   "guide_text": "<p>企业：海星&lt;script&gt;alert(1)&lt;/script&gt;，联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>",
   "assets": [
     {
-      "asset_id": "86262536-2a12-4f3e-80ff-98291981d33c",
+      "asset_id": "945d8f76-c967-4f31-b98b-fa2ab0211c2f",
       "kind": "script",
       "title": "话术X",
       "rendered_body": "<p>联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>",

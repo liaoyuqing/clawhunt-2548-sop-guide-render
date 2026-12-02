@@ -4,16 +4,16 @@
       "template_id": "tpl-sop-01",
       "template_version": "v1",
       "step_id": "greeting",
-      "asset_id": "6f53718b-4c72-49ea-ba45-389cd3f39fa1",
-      "asset_type": "template",
+      "asset_id": "5eec5413-bc66-472f-9fe3-e14f868abf6d",
+      "asset_type": "script",
       "use_count": 2
     },
     {
       "template_id": "tpl-sop-01",
       "template_version": "v1",
       "step_id": "greeting",
-      "asset_id": "a5aaf248-ac0c-486c-b590-efb37a420a29",
-      "asset_type": "script",
+      "asset_id": "770d69d6-0af0-4c71-ba5e-1fb208d36b5b",
+      "asset_type": "template",
       "use_count": 2
     }
   ]

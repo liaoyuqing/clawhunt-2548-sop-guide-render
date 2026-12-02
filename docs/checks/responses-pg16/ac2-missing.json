@@ -4,7 +4,7 @@
   "guide_text": "<p>企业：青藤商贸，联系人：{联系人}，经理：{会员经理}</p>",
   "assets": [
     {
-      "asset_id": "2ef59c03-e8ac-41d0-89b7-1b6f7c0e868d",
+      "asset_id": "af33866c-1373-4c7a-999d-fc2650f8932a",
       "kind": "script",
       "title": "话术A",
       "rendered_body": "<p>请联系{联系人}，负责人{会员经理}。</p>",

@@ -117,6 +117,12 @@ python -m alembic upgrade head
 有测试证明模板结构没被破坏：`tests/test_html_escape.py` 断言渲染结果仍以 `<p>` 开头、`</p>` 结尾，
 同时断言输出不含裸 `<script` / `<img`、含 `&lt;script&gt;`。
 
+### 模板来源放开时的强制净化（必须遵守）
+
+变量级转义成立的前提是「模板正文由后台管理员在模板编辑器内编写」，属可信作者输入。
+**如果将来把模板来源放开给外部上传或第三方导入，则必须在模板入库时做一次标签白名单净化**
+（以 `bleach` 允许的标签与属性为准，`script`/`on*` 事件属性/`javascript:` 一律剥离），
+而不是靠渲染期的变量转义兜底，否则静态模板字段会成为存储型脚本注入的入口。
 ## 可见范围规则（kb_doc）
 
 `kb_doc` 类资产先用 `KbClient.fetch_visible(org_id, role)` 取当前用户可见文档字典，
@@ -172,8 +178,9 @@ python scripts/make_reports.py                             # 生成 reports/ 五
 | `tests/test_kb_visibility.py` | 6 | AC4：同 org 可见、跨 org 与角色不匹配丢弃、跨 org 任务 404、全不可见返回空数组 |
 | `tests/test_usage_count.py` | 3 | 统计：两次渲染计数为 2、按版本与步骤过滤、被过滤文档不计数 |
 | `tests/test_renderer.py` | 7 | 解析器与渲染器单元用例 |
+| `tests/test_usage_atomicity.py` | 2 | 计数原子性：20 次串行=20、8 线程×5 次=40 且只有一行 |
 
-实测：SQLite 35 passed；PostgreSQL 16 上 35 passed，两轮 `scripts/demo_ac.py` 都是 17 行全通过
+实测：SQLite 37 passed；PostgreSQL 16 上 37 passed，两轮 `scripts/demo_ac.py` 都是 17 行全通过
 （`ALL_AC_PASS= True`）。日志与快照见 `docs/checks/`。
 
 ## 证据

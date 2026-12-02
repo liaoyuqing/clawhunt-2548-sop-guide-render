@@ -136,15 +136,20 @@ def build_router(db_session_factory, crm: CrmStub, kb: KbClient) -> APIRouter:
 
         assets, asset_missing = render_assets(db, task, context, kb, caller)
         merge_missing(missing, asset_missing)
-        db.commit()
 
-        return GuideView(
+        # Build (and therefore validate) the response model *before* committing the
+        # usage counters: a render that fails response validation must not leave a
+        # phantom count behind. The counters themselves are incremented with a
+        # single atomic upsert per asset, so concurrent renders never lose updates.
+        view = GuideView(
             task_id=str(task.id),
             step_id=task.step_id,
             guide_text=guide.body,
             assets=assets,
             missing_vars=missing,
         )
+        db.commit()
+        return view
 
     @router.get("/tasks/{task_id}/usage", response_model=UsageView)
     def get_usage(
