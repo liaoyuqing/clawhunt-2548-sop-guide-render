@@ -1,0 +1,28 @@
+{
+  "task_id": "11111111-1111-1111-1111-111111111111",
+  "org_id": "org-1",
+  "current_step": "greeting",
+  "template_id": "tpl-sop-01",
+  "template_version": "v1",
+  "guide": {
+    "title": "开场问候指引",
+    "body_html": "<h2>步骤：开场问候</h2><p>接待蓝湾科技的陈晨，活动：秋季会员沙龙，负责人：李雷，日期：2026-12-02。</p>"
+  },
+  "assets": [
+    {
+      "asset_id": "418ccede-8092-4df8-ad4f-c101be326692",
+      "asset_type": "script",
+      "title": "开场话术",
+      "body_html": "<p>您好陈晨，欢迎参加秋季会员沙龙。</p>",
+      "missing_vars": []
+    },
+    {
+      "asset_id": "e6e9b168-d73d-41ed-a6aa-b3fd7450a658",
+      "asset_type": "template",
+      "title": "欢迎邮件模板",
+      "body_html": "<p>蓝湾科技：诚邀您于2026-12-02出席。</p>",
+      "missing_vars": []
+    }
+  ],
+  "missing_vars": []
+}

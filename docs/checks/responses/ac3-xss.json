@@ -1,0 +1,21 @@
+{
+  "task_id": "33333333-3333-3333-3333-333333333333",
+  "org_id": "org-1",
+  "current_step": "greeting",
+  "template_id": "tpl-sop-01",
+  "template_version": "v1",
+  "guide": {
+    "title": "开场指引",
+    "body_html": "<p>企业：海星&lt;script&gt;alert(1)&lt;/script&gt;，联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>"
+  },
+  "assets": [
+    {
+      "asset_id": "f14fca7d-dbe8-45fa-b0ab-148a2b1db524",
+      "asset_type": "script",
+      "title": "话术X",
+      "body_html": "<p>联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>",
+      "missing_vars": []
+    }
+  ],
+  "missing_vars": []
+}

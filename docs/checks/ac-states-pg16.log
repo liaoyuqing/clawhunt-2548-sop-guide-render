@@ -1,0 +1,18 @@
+AC | item | expected | actual | PASS | evidence
+AC1 | 变量企业名称 | 填充为 蓝湾科技 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
+AC1 | 变量联系人 | 填充为 陈晨 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
+AC1 | 变量活动名 | 填充为 秋季会员沙龙 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
+AC1 | 变量会员经理 | 填充为 李雷 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
+AC1 | 变量日期 | 填充为 2026-12-02 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
+AC1 | missing_vars 为空 | [] | [] | True | docs/checks/responses/ac1-all-vars.json
+AC2 | 缺失变量保留占位符 | 正文含 {联系人} | 含=True | True | docs/checks/responses/ac2-missing.json
+AC2 | 缺失变量未填空串 | 正文含 {会员经理} | 含=True | True | docs/checks/responses/ac2-missing.json
+AC2 | missing_vars 列出联系人 | 含 联系人 | 含=True | True | docs/checks/responses/ac2-missing.json
+AC2 | missing_vars 列出会员经理 | 含 会员经理 | 含=True | True | docs/checks/responses/ac2-missing.json
+AC3 | 输出不含 <script | 无 <script | 无 | True | docs/checks/responses/ac3-xss.json
+AC3 | 输出已转义 | 含 &lt;script&gt; | 含 | True | docs/checks/responses/ac3-xss.json
+AC3 | 模板静态HTML保留 | 以<p>开头</p>结尾 | 保留 | True | docs/checks/responses/ac3-xss.json
+AC4 | 同 org 可见 | 含 标准接待流程 | 含 | True | docs/checks/responses/ac4-visibility.json
+AC4 | 跨 org 不可见 | 不含 他组织内部资料 | 不含 | True | docs/checks/responses/ac4-visibility.json
+AC4 | 角色不匹配不可见 | 不含 管理员操作手册 | 不含 | True | docs/checks/responses/ac4-visibility.json
+STATS | 按模板版本+步骤统计 | 渲染两次计数=2 | {('v1', 'greeting'): 2} | True | docs/checks/responses/usage.json

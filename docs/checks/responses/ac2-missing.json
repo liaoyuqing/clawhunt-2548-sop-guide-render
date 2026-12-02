@@ -1,0 +1,27 @@
+{
+  "task_id": "22222222-2222-2222-2222-222222222222",
+  "org_id": "org-1",
+  "current_step": "greeting",
+  "template_id": "tpl-sop-01",
+  "template_version": "v2",
+  "guide": {
+    "title": "开场指引",
+    "body_html": "<p>企业：青藤商贸，联系人：{联系人}，经理：{会员经理}</p>"
+  },
+  "assets": [
+    {
+      "asset_id": "1189dd01-bf00-4625-b177-3c2e94c9940e",
+      "asset_type": "script",
+      "title": "话术A",
+      "body_html": "<p>请联系{联系人}，负责人{会员经理}。</p>",
+      "missing_vars": [
+        "联系人",
+        "会员经理"
+      ]
+    }
+  ],
+  "missing_vars": [
+    "联系人",
+    "会员经理"
+  ]
+}

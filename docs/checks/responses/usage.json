@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "template_id": "tpl-sop-01",
+      "template_version": "v1",
+      "step": "greeting",
+      "asset_id": "418ccede-8092-4df8-ad4f-c101be326692",
+      "asset_type": "script",
+      "use_count": 2
+    },
+    {
+      "template_id": "tpl-sop-01",
+      "template_version": "v1",
+      "step": "greeting",
+      "asset_id": "e6e9b168-d73d-41ed-a6aa-b3fd7450a658",
+      "asset_type": "template",
+      "use_count": 2
+    }
+  ]
+}
