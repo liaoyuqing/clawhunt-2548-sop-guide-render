@@ -16,7 +16,7 @@ def test_known_variables_filled():
     assert missing == []
 
 
-def test_missing_keeps_placeholder_and_never_blank():
+def test_missing_keeps_token_and_never_blank():
     out, missing = render_template("您好{联系人}，经理{会员经理}", {"联系人": None})
     assert "{联系人}" in out
     assert "{会员经理}" in out

@@ -1,8 +1,8 @@
-"""AC2: missing variables keep the placeholder and are listed in missing_vars."""
+"""AC2: missing variables keep the token and are listed in missing_vars."""
 from app.crm_stub import TASK_MISSING
 
 
-def test_missing_variables_keep_placeholder(client):
+def test_missing_variables_keep_token(client):
     resp = client.get(
         f"/api/sop/tasks/{TASK_MISSING}/guide",
         params={"render_date": "2026-12-02"},

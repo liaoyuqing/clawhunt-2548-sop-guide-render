@@ -76,7 +76,7 @@ python -m alembic upgrade head
 渲染器显式支持以下 5 个变量，`KNOWN_VARIABLES`（`app/renderer.py`）为唯一清单，
 新增变量只需在 `build_context`（`app/main.py`）补一个映射即可扩展：
 
-| 占位符 | 取值来源 |
+| 变量 | 取值来源 |
 | --- | --- |
 | `{企业名称}` | CRM.enterprise.name |
 | `{联系人}` | CRM.contact.name |
@@ -86,7 +86,7 @@ python -m alembic upgrade head
 
 ## 缺失变量的处理规则
 
-- 变量**取不到值**（`None` 或空串）时，占位符 `{变量名}` **原样保留**在输出里，
+- 变量**取不到值**（`None` 或空串）时，变量标记 `{变量名}` **原样保留**在输出里，
   **绝不替换成空字符串**；同时把变量名加入响应 `missing_vars`。
 - `missing_vars` **按首次出现顺序去重**，跨指引正文与各资产合并，顺序稳定可复现。
 - 未知变量（不在清单内）同样原样保留并计入 `missing_vars`，不会被静默丢弃。

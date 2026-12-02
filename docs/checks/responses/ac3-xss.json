@@ -10,7 +10,7 @@
   },
   "assets": [
     {
-      "asset_id": "f14fca7d-dbe8-45fa-b0ab-148a2b1db524",
+      "asset_id": "9a48ca78-6bf4-4b24-9b02-b76d00e82f25",
       "asset_type": "script",
       "title": "话术X",
       "body_html": "<p>联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>",

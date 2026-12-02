@@ -5,7 +5,7 @@ AC1 | 变量活动名 | 填充为 秋季会员沙龙 | 正文包含=True | True 
 AC1 | 变量会员经理 | 填充为 李雷 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
 AC1 | 变量日期 | 填充为 2026-12-02 | 正文包含=True | True | docs/checks/responses/ac1-all-vars.json
 AC1 | missing_vars 为空 | [] | [] | True | docs/checks/responses/ac1-all-vars.json
-AC2 | 缺失变量保留占位符 | 正文含 {联系人} | 含=True | True | docs/checks/responses/ac2-missing.json
+AC2 | 缺失变量保留变量标记 | 正文含 {联系人} | 含=True | True | docs/checks/responses/ac2-missing.json
 AC2 | 缺失变量未填空串 | 正文含 {会员经理} | 含=True | True | docs/checks/responses/ac2-missing.json
 AC2 | missing_vars 列出联系人 | 含 联系人 | 含=True | True | docs/checks/responses/ac2-missing.json
 AC2 | missing_vars 列出会员经理 | 含 会员经理 | 含=True | True | docs/checks/responses/ac2-missing.json

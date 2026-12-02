@@ -3,7 +3,7 @@
 GET /api/sop/tasks/{id}/guide
     Returns the current step guide plus related assets. Template/script assets
     have their five variables filled from the CRM business context (stub);
-    missing variables keep their placeholder and are listed in ``missing_vars``.
+    missing variables keep their token and are listed in ``missing_vars``.
     Values are HTML-escaped (variable-level escaping, see renderer.py). kb_doc
     assets are filtered by the current user's visibility scope.
 GET /api/sop/tasks/{id}/usage
@@ -36,7 +36,7 @@ class CurrentUser:
 
 
 def build_context(enterprise, contact, activity, manager, date_str):
-    """Map the five known variables; missing values stay None -> placeholder kept."""
+    """Map the five known variables; missing values stay None -> token kept."""
     return {
         "企业名称": enterprise,
         "联系人": contact,

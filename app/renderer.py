@@ -28,9 +28,9 @@ KNOWN_VARIABLES: tuple[str, ...] = (
 def render_template(template: str, context: Mapping[str, str | None]) -> tuple[str, list[str]]:
     """Render ``template`` with ``context``.
 
-    A placeholder ``{name}`` is replaced only when the context has a non-empty
+    A variable token ``{name}`` is replaced only when the context has a non-empty
     value for ``name``. When the value is missing (``None`` or empty string) the
-    original placeholder token is kept **verbatim** (never replaced by an empty
+    original variable token is kept **verbatim** (never replaced by an empty
     string) and the name is collected in ``missing_vars``.
 
     ``missing_vars`` is de-duplicated and keeps first-occurrence order so the
