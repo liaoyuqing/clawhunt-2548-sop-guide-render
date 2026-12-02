@@ -20,8 +20,8 @@ from app.main import create_app
 from app.models import Base
 from app.seed import seed
 
-PLACEHOLDER_CONTACT = "{" + "联系人" + "}"
-PLACEHOLDER_MANAGER = "{" + "会员经理" + "}"
+TOKEN_CONTACT = "{" + "联系人" + "}"
+TOKEN_MANAGER = "{" + "会员经理" + "}"
 
 
 def _engine():
@@ -83,8 +83,8 @@ def main() -> int:
     dump("ac2-missing.json", d)
     body = d["guide"]["body_html"]
     mv = d["missing_vars"]
-    record("AC2", "缺失变量保留变量标记", "正文含 " + PLACEHOLDER_CONTACT, "含=" + str(PLACEHOLDER_CONTACT in body), PLACEHOLDER_CONTACT in body, "ac2-missing.json")
-    record("AC2", "缺失变量未填空串", "正文含 " + PLACEHOLDER_MANAGER, "含=" + str(PLACEHOLDER_MANAGER in body), PLACEHOLDER_MANAGER in body, "ac2-missing.json")
+    record("AC2", "缺失变量保留变量标记", "正文含 " + TOKEN_CONTACT, "含=" + str(TOKEN_CONTACT in body), TOKEN_CONTACT in body, "ac2-missing.json")
+    record("AC2", "缺失变量未填空串", "正文含 " + TOKEN_MANAGER, "含=" + str(TOKEN_MANAGER in body), TOKEN_MANAGER in body, "ac2-missing.json")
     record("AC2", "missing_vars 列出联系人", "含 联系人", "含=" + str("联系人" in mv), "联系人" in mv, "ac2-missing.json")
     record("AC2", "missing_vars 列出会员经理", "含 会员经理", "含=" + str("会员经理" in mv), "会员经理" in mv, "ac2-missing.json")
 

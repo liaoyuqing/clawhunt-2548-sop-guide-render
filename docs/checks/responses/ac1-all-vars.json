@@ -10,14 +10,14 @@
   },
   "assets": [
     {
-      "asset_id": "5b17cc6c-275f-45ee-9c8b-59fed18716aa",
+      "asset_id": "3139456c-ae4c-4524-94a2-af68c6a8406a",
       "asset_type": "script",
       "title": "开场话术",
       "body_html": "<p>您好陈晨，欢迎参加秋季会员沙龙。</p>",
       "missing_vars": []
     },
     {
-      "asset_id": "a6e83af5-67a2-4220-bc61-115a544a537b",
+      "asset_id": "2849603e-8065-475a-b5d2-6fb5843c878a",
       "asset_type": "template",
       "title": "欢迎邮件模板",
       "body_html": "<p>蓝湾科技：诚邀您于2026-12-02出席。</p>",

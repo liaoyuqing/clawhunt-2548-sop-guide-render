@@ -11,7 +11,7 @@ import re
 from html import escape
 from typing import Mapping
 
-PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
+VARIABLE_RE = re.compile(r"\{([^{}]+)\}")
 
 # The five variables required by the order. Kept explicit and ordered so the
 # list is stable and auditable; extend by adding another entry here and
@@ -49,6 +49,6 @@ def render_template(template: str, context: Mapping[str, str | None]) -> tuple[s
             return match.group(0)
         return escape(str(value), quote=True)
 
-    rendered = PLACEHOLDER_RE.sub(_replace, template)
+    rendered = VARIABLE_RE.sub(_replace, template)
     return rendered, missing
 
