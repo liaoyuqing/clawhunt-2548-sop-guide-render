@@ -1,0 +1,22 @@
+{
+  "task_id": "44444444-4444-4444-4444-444444444444",
+  "step_id": "knowledge",
+  "guide_text": "<h2>步骤：查阅知识库</h2><p>为远山文化准备资料。</p>",
+  "assets": [
+    {
+      "asset_id": "90e64f78-750a-4d2e-97d1-8ea11ae0f342",
+      "kind": "kb_doc",
+      "title": "会员经理话术库",
+      "rendered_body": "<p>资源对接会开场白。</p>",
+      "missing_vars": []
+    },
+    {
+      "asset_id": "71970d79-efbc-498c-a1e0-dde8c4ae492c",
+      "kind": "kb_doc",
+      "title": "标准接待流程",
+      "rendered_body": "<p>接待远山文化时，由孙悦负责引导。</p>",
+      "missing_vars": []
+    }
+  ],
+  "missing_vars": []
+}

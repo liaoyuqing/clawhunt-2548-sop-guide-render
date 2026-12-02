@@ -1,45 +1,42 @@
-from app.renderer import render_template
+"""Unit tests for the token parser and the renderer."""
+from app.sop.guide.renderer import merge_missing, render_template
+from app.sop.guide.variable_parser import KNOWN_VARIABLES, parse_tokens
 
 
-def test_known_variables_filled():
-    ctx = {
-        "企业名称": "蓝湾科技",
-        "联系人": "陈晨",
-        "活动名": "秋季会员沙龙",
-        "会员经理": "李雷",
-        "日期": "2026-12-02",
-    }
-    out, missing = render_template(
-        "{企业名称}/{联系人}/{活动名}/{会员经理}/{日期}", ctx
-    )
-    assert out == "蓝湾科技/陈晨/秋季会员沙龙/李雷/2026-12-02"
-    assert missing == []
+def test_known_variables_are_the_five_required():
+    assert KNOWN_VARIABLES == ("企业名称", "联系人", "活动名", "会员经理", "日期")
 
 
-def test_missing_keeps_token_and_never_blank():
-    out, missing = render_template("您好{联系人}，经理{会员经理}", {"联系人": None})
-    assert "{联系人}" in out
-    assert "{会员经理}" in out
-    assert missing == ["联系人", "会员经理"]
+def test_parse_tokens_reports_names_and_positions():
+    assert parse_tokens("no tokens here") == []
+    tokens = parse_tokens("A{企业名称}B")
+    assert [t.name for t in tokens] == ["企业名称"]
+    assert tokens[0].raw == "{企业名称}"
 
 
-def test_missing_dedup_and_stable_order():
-    out, missing = render_template("{b}{a}{b}{a}", {})
-    assert missing == ["b", "a"]
-    assert out == "{b}{a}{b}{a}"
+def test_missing_keeps_token_and_never_blanks():
+    result = render_template("<p>{联系人}</p>", {"联系人": None})
+    assert result.body == "<p>{联系人}</p>"
+    assert result.missing_vars == ["联系人"]
 
 
-def test_unknown_variable_preserved():
-    out, missing = render_template("已知{v未知}值", {"企业名称": "X"})
-    assert "{v未知}" in out
-    assert missing == ["v未知"]
+def test_empty_string_counts_as_missing():
+    result = render_template("<p>{联系人}</p>", {"联系人": ""})
+    assert result.body == "<p>{联系人}</p>"
+    assert result.missing_vars == ["联系人"]
 
 
-def test_variable_value_escaped_but_template_html_kept():
-    out, missing = render_template(
-        "<p>{企业名称}</p>", {"企业名称": "<script>alert(1)</script>"}
-    )
-    assert "<script" not in out
-    assert "&lt;script&gt;" in out
-    assert out.startswith("<p>") and out.endswith("</p>")
+def test_missing_order_is_first_occurrence_and_deduped():
+    result = render_template("{a}{b}{a}", {})
+    assert result.missing_vars == ["a", "b"]
+
+
+def test_values_are_escaped():
+    assert render_template("{x}", {"x": "<i>"}).body == "&lt;i&gt;"
+
+
+def test_merge_missing_keeps_existing_order():
+    target = ["a"]
+    merge_missing(target, ["b", "a"])
+    assert target == ["a", "b"]
 

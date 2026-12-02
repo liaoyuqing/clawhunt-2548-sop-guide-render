@@ -1,0 +1,29 @@
+{
+  "variables": [
+    {
+      "name": "企业名称",
+      "source": "CRM.enterprise.name",
+      "field": "company_name"
+    },
+    {
+      "name": "联系人",
+      "source": "CRM.contact.name",
+      "field": "contact_name"
+    },
+    {
+      "name": "活动名",
+      "source": "CRM.activity.name",
+      "field": "event_name"
+    },
+    {
+      "name": "会员经理",
+      "source": "CRM.member_manager.name",
+      "field": "member_manager"
+    },
+    {
+      "name": "日期",
+      "source": "context.date",
+      "field": "event_date"
+    }
+  ]
+}

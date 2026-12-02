@@ -1,0 +1,1 @@
+"""Guide rendering primitives."""

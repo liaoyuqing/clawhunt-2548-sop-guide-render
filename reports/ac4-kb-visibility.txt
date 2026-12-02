@@ -1,0 +1,58 @@
+AC4 当前用户不可见的知识文档不出现在返回中（测试）
+
+判定：kb_doc 类资产按当前用户 org 与角色过滤，不可见条目不返回也不报错；
+全部不可见时该批资产为空数组而非 403。
+
+命令：python -m pytest -v tests/test_kb_visibility.py
+结果：6 passed, 1 warning in 0.33s
+
+========================================================================
+pytest 输出
+========================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0
+rootdir: E:\AI接单\Clawhunt-2\delivery\work\2548
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 6 items
+
+tests\test_kb_visibility.py ......                                       [100%]
+
+============================== warnings summary ===============================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 0.33s =========================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+========================================================================
+真实响应快照（scripts/demo_ac.py 产出）
+========================================================================
+{
+  "task_id": "44444444-4444-4444-4444-444444444444",
+  "step_id": "knowledge",
+  "guide_text": "<h2>步骤：查阅知识库</h2><p>为远山文化准备资料。</p>",
+  "assets": [
+    {
+      "asset_id": "0d8e5b3e-9987-41a1-9534-d9f7472696fc",
+      "kind": "kb_doc",
+      "title": "会员经理话术库",
+      "rendered_body": "<p>资源对接会开场白。</p>",
+      "missing_vars": []
+    },
+    {
+      "asset_id": "e2f61b92-61d2-46c8-90f1-9466bb683e5d",
+      "kind": "kb_doc",
+      "title": "标准接待流程",
+      "rendered_body": "<p>接待远山文化时，由孙悦负责引导。</p>",
+      "missing_vars": []
+    }
+  ],
+  "missing_vars": []
+}

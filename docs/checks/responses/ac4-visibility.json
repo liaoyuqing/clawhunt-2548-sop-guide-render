@@ -1,26 +1,20 @@
 {
   "task_id": "44444444-4444-4444-4444-444444444444",
-  "org_id": "org-1",
-  "current_step": "knowledge",
-  "template_id": "tpl-sop-01",
-  "template_version": "v1",
-  "guide": {
-    "title": "知识检索指引",
-    "body_html": "<h2>步骤：查阅知识库</h2><p>为远山文化准备资料。</p>"
-  },
+  "step_id": "knowledge",
+  "guide_text": "<h2>步骤：查阅知识库</h2><p>为远山文化准备资料。</p>",
   "assets": [
     {
-      "asset_id": "25ce6148-ed8d-420e-a5d8-e85ee9aa9408",
-      "asset_type": "kb_doc",
+      "asset_id": "0d8e5b3e-9987-41a1-9534-d9f7472696fc",
+      "kind": "kb_doc",
       "title": "会员经理话术库",
-      "body_html": "<p>资源对接会开场白。</p>",
+      "rendered_body": "<p>资源对接会开场白。</p>",
       "missing_vars": []
     },
     {
-      "asset_id": "0c4bd3e7-bc5e-4f84-b9d9-ee462d651599",
-      "asset_type": "kb_doc",
+      "asset_id": "e2f61b92-61d2-46c8-90f1-9466bb683e5d",
+      "kind": "kb_doc",
       "title": "标准接待流程",
-      "body_html": "<p>接待远山文化时，由孙悦负责引导。</p>",
+      "rendered_body": "<p>接待远山文化时，由孙悦负责引导。</p>",
       "missing_vars": []
     }
   ],

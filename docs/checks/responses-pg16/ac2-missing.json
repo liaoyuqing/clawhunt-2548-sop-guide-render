@@ -1,0 +1,21 @@
+{
+  "task_id": "22222222-2222-2222-2222-222222222222",
+  "step_id": "greeting",
+  "guide_text": "<p>企业：青藤商贸，联系人：{联系人}，经理：{会员经理}</p>",
+  "assets": [
+    {
+      "asset_id": "2ef59c03-e8ac-41d0-89b7-1b6f7c0e868d",
+      "kind": "script",
+      "title": "话术A",
+      "rendered_body": "<p>请联系{联系人}，负责人{会员经理}。</p>",
+      "missing_vars": [
+        "联系人",
+        "会员经理"
+      ]
+    }
+  ],
+  "missing_vars": [
+    "联系人",
+    "会员经理"
+  ]
+}

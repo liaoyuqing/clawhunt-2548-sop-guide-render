@@ -1,0 +1,22 @@
+{
+  "task_id": "11111111-1111-1111-1111-111111111111",
+  "step_id": "greeting",
+  "guide_text": "<h2>步骤：开场问候</h2><p>接待蓝湾科技的陈晨，活动：秋季会员沙龙，负责人：李雷，日期：2026-12-02。</p>",
+  "assets": [
+    {
+      "asset_id": "a5aaf248-ac0c-486c-b590-efb37a420a29",
+      "kind": "script",
+      "title": "开场话术",
+      "rendered_body": "<p>您好陈晨，欢迎参加秋季会员沙龙。</p>",
+      "missing_vars": []
+    },
+    {
+      "asset_id": "6f53718b-4c72-49ea-ba45-389cd3f39fa1",
+      "kind": "template",
+      "title": "欢迎邮件模板",
+      "rendered_body": "<p>蓝湾科技：诚邀您于2026-12-02出席。</p>",
+      "missing_vars": []
+    }
+  ],
+  "missing_vars": []
+}

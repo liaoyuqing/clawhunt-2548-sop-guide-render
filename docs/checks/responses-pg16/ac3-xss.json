@@ -1,0 +1,15 @@
+{
+  "task_id": "33333333-3333-3333-3333-333333333333",
+  "step_id": "greeting",
+  "guide_text": "<p>企业：海星&lt;script&gt;alert(1)&lt;/script&gt;，联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>",
+  "assets": [
+    {
+      "asset_id": "86262536-2a12-4f3e-80ff-98291981d33c",
+      "kind": "script",
+      "title": "话术X",
+      "rendered_body": "<p>联系人：&quot;张三&quot; &lt;img src=x onerror=alert(2)&gt;</p>",
+      "missing_vars": []
+    }
+  ],
+  "missing_vars": []
+}
